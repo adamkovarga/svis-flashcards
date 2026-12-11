@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ed">
+  <title>Kartičky | Opakovanie otázok</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="cards.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="study">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true"></span>
+        <h1>Kartičky</h1>
+      </div>
+      <button id="restart" class="button button-outline" type="button" hidden>Začať odznova</button>
+    </header>
+
+    <p id="load-status" role="status">Načítavam otázky…</p>
+
+    <div id="session" hidden>
+      <section class="progress-panel" aria-label="Pokrok">
+        <div class="progress-heading">
+          <label for="progress">Pokrok</label>
+          <span id="progress-value"></span>
+        </div>
+        <progress id="progress" value="0" max="1"></progress>
+        <div class="progress-detail">
+          <span id="mastered-count"></span>
+          <span id="review-count"></span>
+        </div>
+      </section>
+
+      <article id="card" class="card" aria-labelledby="question">
+        <div class="card-top">
+          <span id="topic" class="topic"></span>
+          <span id="review-label" class="review-label" hidden>Opakovanie</span>
+        </div>
+        <h2 id="question" tabindex="-1"></h2>
+        <p id="instruction" class="instruction" hidden></p>
+        <div id="choices" class="choices" role="group" aria-labelledby="instruction" hidden></div>
+        <p id="raw-options" class="raw-options" hidden></p>
+
+        <div id="feedback" class="feedback" role="status" hidden>
+          <h3 id="feedback-title"></h3>
+          <p id="answer"></p>
+        </div>
+
+        <div class="actions">
+          <button id="reveal" class="button button-text" type="button">Zobraziť odpoveď</button>
+          <button id="check" class="button button-primary" type="button" disabled>Skontrolovať odpoveď</button>
+          <button id="miss" class="button button-outline" type="button" hidden>Zopakovať</button>
+          <button id="knew" class="button button-primary" type="button" hidden>Vedel som</button>
+          <button id="next" class="button button-primary" type="button" hidden>Ďalšia otázka <span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+
+      <section id="complete" class="card complete" aria-labelledby="complete-title" hidden>
+        <span class="complete-icon" aria-hidden="true">✓</span>
+        <h2 id="complete-title" tabindex="-1">Hotovo!</h2>
+        <p id="complete-summary"></p>
+        <button id="reshuffle" class="button button-primary" type="button">Zamiešať a začať odznova</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
